@@ -26,6 +26,9 @@ router.get('/home-books', bookController.getHomePageBookController)
 router.put('/user/:id',authMiddleware, multerMiddleware.single('picture'), userController.userEditController)
 
 // add books
-router.post('/books',authMiddleware, multerMiddleware.single('uploadImages'),bookController.addBookController)
+router.post('/books',authMiddleware, multerMiddleware.array('uploadImages'),bookController.addBookController)
+
+//get all books
+router.get('/all-books',authMiddleware,bookController.getBooksPageController)
 
 module.exports = router
